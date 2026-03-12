@@ -1,6 +1,12 @@
 import json
-
+import os
 FILENAME = "tasks.json"
+
+def load_tasks():
+    if os.path.exists(FILENAME):
+        with open(FILENAME, "r", encoding="utf-8") as file:
+            return json.load(file)
+    return[]
 
 def save_tasks(tasks):
     with open(FILENAME, "w", encoding="utf-8") as file:
@@ -58,7 +64,7 @@ def complete_task(tasks):
 
 
 def main():
-    tasks = []
+    tasks = load_tasks()
 
     while True:
         print("\n=== Менеджер задач ===")
