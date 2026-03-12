@@ -2,32 +2,33 @@ def show_tasks(tasks):
     if len(tasks) == 0:
         print("Список задач пуст")
     else:
-        print("Список задач пуст")
+        print("Список задач:")
         for i, task in enumerate(tasks, start=1):
             print(f"{i}. {task}")
 
 def add_task(tasks):
-    task = input("Введите новую задачу")
+    task = input("Введите новую задачу: ")
     tasks.append(task)
-    print("Задача добавлена")
-
+    print("Задача добавлена.")
 
 def main():
-    tasks = ["Сделать домашнюю работу", "Помыть посуду"]
+    tasks = []
 
-    print("=== Меджер задач ===")
-    print("1. Показать задачи")
-    print("2. Добавить задачу")
-    print("3. Выход")
+    while True:
+        print("\n=== Меджер задач ===")
+        print("1. Показать задачи")
+        print("2. Добавить задачу")
+        print("3. Выход")
 
-    choise = input("Выберите действие")
+        choice = input("Выберите дейтсвия: ")
 
-    if choice == "1":
-        show_tasks(tasks)
-    elif choise == "2":
-        add_task(tasks)
-        show_tasks(tasks)
-
+        if choice == "1":
+            show_tasks(tasks)
+        elif choice == "2":
+            add_task(tasks)
+        elif choice == "3":
+            print("Выход из программы")
+            break
 
 if __name__ == "__main__":
     main()
