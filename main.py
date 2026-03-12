@@ -1,5 +1,6 @@
 import json
 import os
+
 FILENAME = "tasks.json"
 
 def load_tasks():
