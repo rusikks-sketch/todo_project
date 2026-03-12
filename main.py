@@ -1,3 +1,11 @@
+import json
+
+FILENAME = "tasks.json"
+
+def save_tasks(tasks):
+    with open(FILENAME, "w", encoding="utf-8") as file:
+        json.dump(tasks, file, ensure_ascii=False, indent=4)
+
 def show_tasks(tasks):
     if len(tasks) == 0:
         print("Список задач пуст")
@@ -13,6 +21,7 @@ def add_task(tasks):
         print("Пустую задачу добавить нельзя.")
         return
     tasks.append({"title": title, "done": False})
+    save_tasks(tasks)
     print("Задача добавлена.")
 
 def delete_task(tasks):
@@ -24,6 +33,7 @@ def delete_task(tasks):
         number = int(input("Введите номер задачи для удаления: "))
         if 1 <= number <= len(tasks):
             tasks.pop(number - 1)
+            save_tasks(tasks)
             print("Задача удалена.")
         else:
             print("Неверный номер задачи.")
@@ -39,6 +49,7 @@ def complete_task(tasks):
         number = int(input("Введите номер выполненной задачи: "))
         if 1 <= number <= len(tasks):
             tasks[number - 1]["done"] = True
+            save_tasks(tasks)
             print("Задача отмечена как выполненная.")
         else:
             print("Неверный номер задачи.")
